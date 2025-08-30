@@ -1,0 +1,72 @@
+{
+  "name": "My workflow 4",
+  "nodes": [
+    {
+      "parameters": {
+        "chatId": "5513263887",
+        "text": "=Hello dear Good Moring",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -144,
+        -80
+      ],
+      "id": "de7fdae9-424b-490a-aca8-c5946ec60fbd",
+      "name": "Send a text message",
+      "webhookId": "dfcab950-f820-4d62-8175-928f4dcafa74",
+      "credentials": {
+        "telegramApi": {
+          "id": "dI1sTNSS7MuX3UAY",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "seconds",
+              "secondsInterval": 5
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -368,
+        -64
+      ],
+      "id": "6e8b6247-dc1f-4126-a0b6-ef561a2d95df",
+      "name": "Schedule Trigger"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "7af3fce4-741b-4827-9772-b4978dd370a2",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "82873b0e6b5e82b9604d0df7d1cec62b426d6c4f12f9cee40dae14e5a5ab4404"
+  },
+  "id": "BYniaLqP0P249h7E",
+  "tags": []
+}
