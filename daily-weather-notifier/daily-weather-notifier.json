@@ -1,0 +1,97 @@
+{
+  "name": "daily-weather-notifier",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 9,
+              "triggerAtMinute": 10
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -352,
+        -80
+      ],
+      "id": "0ea5a24a-b1fb-467c-b280-cd3317b141fe",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "url": "https://api.openweathermap.org/data/2.5/weather?lat=21.554853&lon=70.703468&units=metric&appid=17a18ff1a91375aaba1d1e37b62c7e31",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -144,
+        -80
+      ],
+      "id": "53287603-18a4-4321-b582-f475689d2197",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "chatId": "5513263887",
+        "text": "=🌍 Location: {{$json.name}} 🌡 Temperature: {{$json.main.temp}}°C ☁ Condition: {{$json.weather[0].description}}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        64,
+        -80
+      ],
+      "id": "beeb1048-a3a0-47b7-8611-c69275ca239e",
+      "name": "Send a text message",
+      "webhookId": "d0023437-c485-4974-bd57-6449bd541fac",
+      "credentials": {
+        "telegramApi": {
+          "id": "dI1sTNSS7MuX3UAY",
+          "name": "Telegram account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "7822b448-2220-4586-8ee3-a729b89d2c4a",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "82873b0e6b5e82b9604d0df7d1cec62b426d6c4f12f9cee40dae14e5a5ab4404"
+  },
+  "id": "HtoaSfZ65SO7i9QK",
+  "tags": []
+}

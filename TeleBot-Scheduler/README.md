@@ -1,11 +1,11 @@
-# 🚀 Telegram Auto Message Workflow (n8n)
+# Telegram Auto Message Workflow (n8n)
 
 This repository contains an **n8n workflow** that automatically sends a Telegram message at scheduled intervals.  
 It is a simple automation showcasing how to combine the **Schedule Trigger** node with the **Telegram** node in n8n.
 
 ---
 
-## 📂 Workflow Details
+## Workflow Details
 
 - **Trigger:** Schedule Trigger (every 5 seconds)
 - **Action:** Send a text message on Telegram
@@ -14,7 +14,7 @@ It is a simple automation showcasing how to combine the **Schedule Trigger** nod
 
 ---
 
-## 🛠️ Setup Instructions
+## Setup Instructions
 
 1. Open your n8n instance (Cloud, Docker, or Desktop).
 2. Go to **Workflows → Import from File**.
@@ -27,16 +27,16 @@ It is a simple automation showcasing how to combine the **Schedule Trigger** nod
 
 ---
 
-## ✨ Features
+##  Features
 
-- 🔄 Sends Telegram messages automatically at intervals  
-- 🕑 Uses **Schedule Trigger** (customizable: seconds, minutes, hours, days)  
-- 📲 Connects directly with **Telegram Bot API**  
-- ⚡ Can be extended for multiple chat IDs, conditional logic, or different messages  
+- Sends Telegram messages automatically at intervals  
+- Uses **Schedule Trigger** (customizable: seconds, minutes, hours, days)  
+- Connects directly with **Telegram Bot API**  
+- Can be extended for multiple chat IDs, conditional logic, or different messages  
 
 ---
 
-## 📸 Example Use Cases
+## Example Use Cases
 
 - Automated greetings or reminders  
 - System monitoring notifications  
@@ -45,7 +45,7 @@ It is a simple automation showcasing how to combine the **Schedule Trigger** nod
 
 ---
 
-## 🧪 Test the Workflow
+## Test the Workflow
 
 1. Import the workflow.  
 2. Set your chatId (Telegram user or group ID).  
@@ -54,14 +54,11 @@ It is a simple automation showcasing how to combine the **Schedule Trigger** nod
 
 ---
 
-## 🧰 Notes
+## Notes
 
 - The current workflow is set to run **every 5 seconds**.  
   👉 Change it in the **Schedule Trigger** node for production use.  
 - Make sure your Telegram bot has permission to message the given chat ID.  
 
+
 ---
-
-## 📜 License
-
-MIT License
